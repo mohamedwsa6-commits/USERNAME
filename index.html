@@ -1,0 +1,215 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اختبار زهراء</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow-x:hidden;
+ display:grid;place-items:center;padding:22px;
+ background:linear-gradient(125deg,#350707,#a51e52,#172d85,#542078,#350707);
+ background-size:400% 400%;
+ animation:colorShift 22s ease infinite;
+ color:#fff;font-family:Tahoma,Arial,sans-serif;
+}
+@keyframes colorShift{
+ 0%{background-position:0% 50%}
+ 25%{background-position:50% 100%}
+ 50%{background-position:100% 50%}
+ 75%{background-position:50% 0%}
+ 100%{background-position:0% 50%}
+}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.star{
+ position:absolute;width:3px;height:3px;background:#fff;
+ border-radius:50%;opacity:.6;
+ animation:twinkle 3s infinite alternate
+}
+@keyframes twinkle{to{opacity:.1;transform:scale(.3)}}
+.container{
+ position:relative;width:min(100%,510px);padding:32px 25px;
+ background:#101522dc;border:1px solid #ffffff30;
+ border-radius:26px;text-align:center;
+ backdrop-filter:blur(18px);
+ box-shadow:0 25px 90px #0008;
+ animation:appear .8s ease both;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(25px) scale(.96)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.logo{
+ width:62px;height:62px;margin:0 auto 15px;
+ display:grid;place-items:center;border-radius:20px;
+ background:linear-gradient(135deg,#648cff,#a16bff);
+ box-shadow:0 0 30px #789aff66;font-size:27px;
+ animation:float 3s ease-in-out infinite
+}
+@keyframes float{50%{transform:translateY(-8px) rotate(5deg)}}
+.tag{font-size:11px;letter-spacing:4px;color:#b9c9ff}
+h1{font-size:29px;margin:14px 0 8px}
+.subtitle{font-size:13px;color:#c1c8da;line-height:1.8}
+.progress-wrap{margin:26px 0}
+.progress-info{display:flex;justify-content:space-between;font-size:11px;color:#c0c9df;margin-bottom:9px}
+.progress{height:5px;background:#ffffff25;border-radius:20px;overflow:hidden}
+#bar{height:100%;width:25%;background:linear-gradient(90deg,#668cff,#c18aff);transition:width .5s}
+.question{font-size:23px;font-weight:bold;margin:25px 0;line-height:1.6}
+input{
+ width:100%;padding:15px;border-radius:12px;
+ border:1px solid #ffffff40;background:#080e1c;color:white;
+ text-align:center;font-size:15px;outline:none
+}
+input:focus{border-color:#9bb4ff;box-shadow:0 0 18px #789aff55}
+button{
+ width:100%;padding:15px;margin:7px 0;
+ border:1px solid #ffffff25;border-radius:13px;
+ color:white;font-size:15px;font-weight:bold;
+ background:linear-gradient(110deg,#527cff,#8658dc);
+ cursor:pointer;transition:.25s
+}
+button:hover{transform:translateY(-3px);filter:brightness(1.2);box-shadow:0 8px 25px #668cff55}
+button:active{transform:scale(.97)}
+button.secondary{background:#273149}
+section{animation:slide .45s ease both}
+@keyframes slide{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+.hidden{display:none!important}
+.note{color:#c5d2ff;font-size:13px;min-height:25px;margin-top:12px}
+.gift-box{font-size:75px;margin:18px;animation:float 2s infinite}
+#gift{font-size:23px;color:#d0d9ff;line-height:2;overflow-wrap:anywhere;animation:appear .8s}
+.footer{font-size:10px;color:#aab6d2;letter-spacing:3px;margin-top:25px}
+.music{
+ position:fixed;bottom:16px;left:16px;width:auto;
+ padding:12px 16px;border-radius:30px;
+ background:#151d30;border:1px solid #ffffff55;font-size:12px
+}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<audio id="music" loop>
+ <source src="music.mp3" type="audio/mpeg">
+</audio>
+<button class="music" id="musicBtn" onclick="toggleMusic()">♫ تشغيل الموسيقى</button>
+
+<main class="container">
+ <div class="logo">✦</div>
+ <div class="tag">A LITTLE EXPERIENCE</div>
+ <h1>اختبار زهراء</h1>
+ <div class="subtitle">أربع أسئلة بسيطة... بس نريد الصراحة 😂</div>
+
+ <div class="progress-wrap">
+  <div class="progress-info">
+   <span id="stepLabel">السؤال 1 من 4</span>
+   <span id="percent">25%</span>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+ </div>
+
+ <section id="step1">
+  <div class="question">شكد تحبيني؟</div>
+  <input id="love" placeholder="اكتبي النسبة أو جوابج هنا">
+  <button onclick="next(2)">التالي ←</button>
+ </section>
+
+ <section id="step2" class="hidden">
+  <div class="question">منو تحبين أكثر؟</div>
+  <button onclick="chooseAli()">علي</button>
+  <button class="secondary" id="old" onclick="chooseOld()">حبيبج القديم</button>
+  <div class="note" id="message"></div>
+ </section>
+
+ <section id="step3" class="hidden">
+  <div class="question">منو أغبى شخص؟</div>
+  <button onclick="chooseName('علاوي')">علاوي</button>
+  <button class="secondary" onclick="chooseName('زهيره')">زهيره</button>
+  <div class="note" id="nameMessage"></div>
+ </section>
+
+ <section id="step4" class="hidden">
+  <div class="question">تفتحين الهدية؟</div>
+  <div class="gift-box">🎁</div>
+  <button id="giftButton" onclick="openGift()">افتحي الهدية</button>
+  <div id="gift" class="hidden"></div>
+ </section>
+
+ <div class="footer">MADE WITH CARE · 2026</div>
+</main>
+
+<script>
+// النجوم المتحركة
+const stars=document.getElementById("stars");
+for(let i=0;i<65;i++){
+ const s=document.createElement("i");
+ s.className="star";
+ s.style.left=Math.random()*100+"%";
+ s.style.top=Math.random()*100+"%";
+ s.style.animationDelay=Math.random()*4+"s";
+ stars.appendChild(s);
+}
+
+// التنقل بين الأسئلة
+function showStep(n){
+ for(let i=1;i<=4;i++){
+  document.getElementById("step"+i).classList.toggle("hidden",i!==n);
+ }
+ document.getElementById("bar").style.width=n*25+"%";
+ document.getElementById("percent").textContent=n*25+"%";
+ document.getElementById("stepLabel").textContent="السؤال "+n+" من 4";
+}
+function next(n){
+ if(!document.getElementById("love").value.trim()){
+  alert("جاوبي على السؤال أول 😂");
+  return;
+ }
+ showStep(n);
+}
+
+// السؤال الثاني
+function chooseOld(){
+ document.getElementById("old").remove();
+ document.getElementById("message").textContent="ماكو غير علي، اختاري مرة ثانية 😂";
+}
+function chooseAli(){
+ document.getElementById("message").textContent="إجابة صحيحة ✦";
+ setTimeout(()=>showStep(3),850);
+}
+
+// السؤال الثالث
+function chooseName(name){
+ document.getElementById("nameMessage").textContent=
+ name==="علاوي"?"هههههههه اختيار موفق 😂":"زهيره هم مو بريئة 😂";
+ setTimeout(()=>showStep(4),1000);
+}
+
+// الهدية
+function openGift(){
+ document.getElementById("gift").textContent=
+ "اموححححححححححححححححححححححححححححح";
+ document.getElementById("gift").classList.remove("hidden");
+ document.getElementById("giftButton").classList.add("hidden");
+ document.querySelector(".gift-box").textContent="✨";
+}
+
+// الموسيقى
+function toggleMusic(){
+ const music=document.getElementById("music");
+ const btn=document.getElementById("musicBtn");
+ if(music.paused){
+  music.play().then(()=>{
+   btn.textContent="♫ إيقاف الموسيقى";
+  }).catch(()=>{
+   alert("تأكدي أن ملف music.mp3 موجود بجانب index.html");
+  });
+ }else{
+  music.pause();
+  btn.textContent="♫ تشغيل الموسيقى";
+ }
+}
+</script>
+</body>
+</html>
